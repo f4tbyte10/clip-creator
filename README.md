@@ -7,12 +7,12 @@ equipo y perfil → entrada → proceso → preview → feedback → render fina
 ```
 
 1. **Instala**: `INSTALACION.md` (Python, FFmpeg, git y tu agente).
-2. **Abre tu agente** en esta carpeta y dile "Hola, quiero hacer un video". La primera vez te hace las preguntas de tu perfil.
-3. **Úsalo**: `GUIA.md` explica qué decirle, dónde van tus clips y dónde quedan los videos.
+2. **Abre tu agente** en esta carpeta. Él dirige: la primera vez te pregunta lo necesario para tu perfil y luego te pide los clips.
+3. **Entiende el proceso**: `GUIA.md` explica cada fase, dónde van tus clips y dónde quedan los videos.
 
 | Archivo | Para qué |
 |---|---|
-| `GUIA.md` | cómo se usa: comandos, estructura, entradas y salidas |
+| `GUIA.md` | cómo funciona: fases, estructura, entradas y salidas |
 | `INSTALACION.md` | lo que hay que instalar antes |
 | `FLUJO.md` | el flujo exacto que sigue el agente |
 | `AGENTS.md` | instrucciones de arranque para cualquier agente |

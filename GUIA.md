@@ -4,21 +4,24 @@ Tú conversas y decides; el agente hace el trabajo siguiendo `FLUJO.md`. Esta gu
 
 ## 1. Antes de empezar
 1. Instala lo necesario: `INSTALACION.md`.
-2. Abre tu agente en la carpeta del proyecto. El agente lee `AGENTS.md` (Claude Code lo hace a través de `CLAUDE.md`).
+2. Abre tu agente en la carpeta del proyecto. Lee `AGENTS.md` (Claude Code lo hace a través de `CLAUDE.md`) y empieza solo.
 
-## 2. Qué decirle al agente
+## 2. Cómo avanza el proceso
 
-| Quieres… | Le dices… | Qué hace |
+No hay comandos que aprender: abres el agente y **él dirige**. Al empezar mira en qué punto quedó todo y te dice dónde está; luego te pide lo que necesita, una cosa a la vez. Cada mensaje suyo empieza con la fase: `[Fase 3 · Preview] …`.
+
+| Fase | Qué te pide el agente | Qué hace y qué te entrega |
 |---|---|---|
-| empezar por primera vez | "Hola, quiero hacer un video" | revisa el equipo y te hace las preguntas del perfil, una por una |
-| un episodio nuevo | "Nuevo episodio de <categoría>: los clips están en <carpeta/USB/link>. Pasó esto: …" | fases 1 → 3 y te entrega el preview |
-| cambiar el preview | lo que quieras en palabras normales: "más corto", "empieza en la segunda kill", "acércate a la pieza" | traduce el pedido al guion y te entrega la versión siguiente |
-| el video final | "aprobado" (o "dale", "va", "listo") | render en calidad completa + textos para cada red |
-| cerrar el episodio | "publicado" (y el link si lo tienes) | marca el estado, actualiza `progreso.yaml`, limpia el preview |
-| seguir otro día | "retomo" o "retomo <categoría>" | busca dónde quedaste y sigue desde ahí |
-| un tipo de video nuevo | "Ahora quiero hacer <tema>" | agrega la categoría al perfil con unas pocas preguntas |
+| 0 · Equipo y perfil | solo la primera vez o con un tipo de video nuevo: tus datos, pregunta por pregunta | revisa que el equipo funcione y crea o completa tu `perfil.yaml` |
+| Retomar | nada; si hay varios episodios a medias, cuál sigues | te dice en qué episodio y fase quedaste, y sigue |
+| 1 · Entrada | la categoría, dónde están los clips y qué pasó (qué mostrar y qué no) | copia los clips a `entrada/` y comprueba que estén completos |
+| 2 · Proceso | nada | analiza los clips, encuentra los momentos y escribe el guion |
+| 3 · Preview | nada | arma una versión rápida, la revisa y te la entrega con la lista de cortes |
+| 4 · Feedback ⏸ | qué cambiar, en palabras normales, o "aprobado" | aplica tus cambios y te entrega la versión siguiente |
+| 5 · Render final | nada | video en calidad completa + títulos, descripción y hashtags por red |
+| 6 · Cierre ⏸ | que le avises cuando publiques | marca el episodio como publicado y deja todo listo para el siguiente |
 
-El agente solo se detiene a esperarte en dos momentos: después de cada preview (tu feedback) y después del video final (tu "publicado"). Cada mensaje suyo empieza con la fase en la que está: `[Fase 3 · Preview] …`.
+Solo te espera en dos momentos (⏸): tu opinión sobre el preview y tu aviso de que ya publicaste. Lo demás lo hace solo.
 
 ## 3. El perfil: cómo lo llena el agente
 - `perfil.schema.yaml` define todos los campos y **la pregunta exacta** para cada uno.

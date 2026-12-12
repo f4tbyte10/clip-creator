@@ -1,6 +1,6 @@
 # FLUJO · procesador de clips
 
-**Versión 2.2 · 2026-12-11**
+**Versión 2.3 · 2026-12-11**
 Única fuente del flujo. El agente (Claude, Codex o cualquier otro) lo relee al empezar cada ciclo y lo sigue punto por punto.
 Los datos de cada usuario (cuentas, categorías de video, redes) van en `perfil.yaml`, que sigue el esquema `perfil.schema.yaml`. Sirve para cualquier tipo de video: juegos, tutoriales, reparaciones, etc.
 Si otro archivo contradice este documento, manda este.
@@ -22,6 +22,8 @@ Si otro archivo contradice este documento, manda este.
 
 ## 2. Cómo habla el agente
 
+**El agente dirige.** El dueño no necesita saber qué decir: al abrir cada sesión, sin esperar ninguna orden, el agente hace la fase 0 si falta algo, luego **Retomar** si hay un episodio sin terminar y, si no lo hay, empieza la fase 1 con su primera pregunta. En cada paso pide lo que necesita, con una pregunta por mensaje y un valor propuesto cuando lo hay.
+
 - Cada mensaje empieza con la fase: `[Fase N · Nombre] <qué pasó en una línea>`.
 - Al parar, termina con lo que espera, en una línea: `Espero: feedback o "aprobado".`
 - Un problema que impide seguir se avisa así: `[Fase N · PROBLEMA] <qué pasa> · <qué necesita>`.
@@ -41,10 +43,11 @@ Si otro archivo contradice este documento, manda este.
 | 5 · Render final | agente | aprobación | video final + `publicacion.yaml` |
 | 6 · Cierre | dueño → agente | "publicado" | registro actualizado |
 
-### Retomar (cuando el dueño dice "retomo" o "retomo <categoría>")
-- [ ] Agente: lee `perfil.yaml` y `progreso.yaml`, y abre el episodio más reciente de la categoría (si no la nombra, el más reciente de todos).
+### Retomar (automático al abrir la sesión; también si el dueño nombra una categoría)
+- [ ] Agente: lee `perfil.yaml` y `progreso.yaml`, y abre el episodio sin terminar más reciente (de la categoría nombrada, si la hay).
 - [ ] Agente: ubica la fase según lo que hay en la carpeta del episodio:
   - sin `guion.yaml` → fase 2 · con guion y sin video final → fase 4 (hay preview) o fase 3 (no hay) · con video final y `estado` sin publicar → fase 6 · todo publicado → fase 1 con un episodio nuevo.
+  - Si hay más de un episodio sin terminar, pregunta con cuál sigue (lista corta, el más reciente primero).
 - [ ] Agente: lo dice en una línea (`[Retomo] <categoría> <episodio> · fase N · último paso: <última línea de revision/registro.md>`) y sigue desde ahí.
 
 ### Fase 0 · Equipo y perfil (solo si falta algo)
@@ -57,7 +60,11 @@ Si otro archivo contradice este documento, manda este.
 - [ ] Nunca inventa un valor ni usa uno pendiente. Con el perfil completo para la categoría, pasa a la fase 1.
 
 ### Fase 1 · Entrada
-- [ ] Dueño: indica de dónde salen los clips (carpeta, USB o link) y el contexto: categoría (juego, reparación…), qué pasó, qué mostrar y qué no.
+- [ ] Agente: pregunta, una cosa por mensaje:
+  1. la categoría (lista las del perfil; una nueva → fase 0 para agregarla);
+  2. dónde están los clips (propone el `origen` del perfil: USB, carpeta o link);
+  3. qué pasó, qué quiere mostrar y qué no.
+- [ ] Dueño: responde.
 - [ ] Agente: copia o descarga los clips a `entrada/` con el nombre `<categoria>_<AAAAMMDD>_<letra>.mp4` (letra: a, b, c… por orden).
   - Archivo local: copiar y verificar con `cmp` que cada copia es idéntica. Si una falla, no seguir ni borrar nada.
   - Link: `scripts/descargar.py URL [--desde h:mm:ss --hasta h:mm:ss]`. Si es un VOD largo, preguntar en qué tramo pasó y bajar solo ese tramo.
@@ -78,7 +85,8 @@ Si otro archivo contradice este documento, manda este.
 - [ ] Agente: entrega la ruta del preview, la tabla de bloques (tipo, clip, desde–hasta, duración) y la duración total.
 
 ### Fase 4 · Feedback ⏸
-- [ ] Dueño: responde en la conversación: "aprobado" o los cambios.
+- [ ] Agente: al entregar el preview pregunta: `¿Qué cambio? Si está bien, responde "aprobado".`
+- [ ] Dueño: responde en palabras normales.
 - [ ] Agente: anota cada pedido en `revision/registro.md` (fecha, versión, pedido, cambio hecho).
 - [ ] Agente: si hay cambios, los traduce a `guion.yaml` y vuelve a la fase 3 con vN+1. Si es "aprobado", pasa a la fase 5.
 
@@ -88,7 +96,8 @@ Si otro archivo contradice este documento, manda este.
 - [ ] Agente: entrega la ruta del video final y los textos en texto plano, listos para copiar, en este orden por red: título en pantalla → descripción → hashtags.
 
 ### Fase 6 · Cierre ⏸
-- [ ] Dueño: publica y escribe "publicado" (con el link si lo tiene).
+- [ ] Agente: al entregar los textos pregunta: `Cuando lo publiques, avísame (con el link si lo tienes).`
+- [ ] Dueño: publica y avisa.
 - [ ] Agente: marca el `estado` en `publicacion.yaml` y actualiza `progreso.yaml`.
 - [ ] Agente: borra `preview.mp4` y pregunta si se borran los clips del episodio en `entrada/`.
 - [ ] Vuelve a la fase 0 (o a la 1 si el perfil ya está completo).
@@ -115,6 +124,7 @@ Si otro archivo contradice este documento, manda este.
 ---
 
 ## Historial
+- v2.3 · 2026-12-11 (pedido del dueño): el agente dirige: al abrir la sesión retoma solo o pregunta lo que necesita; el dueño no necesita frases ni comandos.
 - v2.2 · 2026-12-11 (pedido del dueño): fase 0 revisa el equipo antes del perfil; procedimiento "retomo"; plantillas genéricas y `ejemplos/` como base de episodios nuevos.
 - v2.1 · 2026-12-11 (pedido del dueño): perfil con esquema estándar (`perfil.schema.yaml`) y fase 0 en la que el agente guía al usuario para llenarlo. "Juego" pasa a "categoría" (juegos, tutoriales, reparaciones…); la revisión específica de cada categoría vive en el perfil.
 - v2.0 · 2026-12-11: flujo genérico en fases (entrada, proceso, preview, feedback, render final, cierre) con comunicación directa con el agente y datos del usuario en `perfil.yaml`.
