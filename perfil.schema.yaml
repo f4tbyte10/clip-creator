@@ -1,0 +1,70 @@
+# Esquema estándar del perfil (perfil.yaml). Versión 1.
+# El agente lo usa para guiar al usuario (FLUJO.md, fase 0): recorre los campos en orden,
+# hace la `pregunta` de cada uno, ofrece el `defecto` y escribe la respuesta en perfil.yaml.
+#
+# Claves de cada campo:
+#   tipo:        texto | numero | si_no | lista | opcion | mapa
+#   obligatorio: true = no se empieza la fase 1 sin él
+#   defecto:     valor que se propone (el usuario puede aceptarlo con "sí" / "va")
+#   opciones:    valores permitidos (solo tipo opcion)
+#   pregunta:    lo que el agente pregunta, tal cual
+#
+# Un campo con valor null o ausente en perfil.yaml = pendiente: el agente lo pregunta antes de usarlo.
+
+version_esquema: 1
+
+usuario:
+  idioma:
+    tipo: opcion
+    opciones: [es, en, pt]
+    defecto: es
+    obligatorio: true
+    pregunta: "¿En qué idioma quieres que te hable y que escriba los textos?"
+  tono:
+    tipo: texto
+    defecto: "serio y puntual"
+    obligatorio: false
+    pregunta: "¿Qué tono prefieres en mis respuestas y en los textos de redes?"
+
+cuentas:                      # una o más cuentas donde se publica
+  tipo: lista
+  obligatorio: true
+  pregunta: "¿En qué cuentas publicas? Dime el nombre de la marca y las redes (TikTok, Facebook, YouTube, Instagram)."
+  cada_elemento:
+    id:            { tipo: texto, obligatorio: true, pregunta: "¿Un nombre corto para esta cuenta? (p. ej. principal)" }
+    marca:         { tipo: texto, obligatorio: true, pregunta: "¿Cómo se llama la marca en esta cuenta?" }
+    redes:
+      tipo: lista
+      obligatorio: true
+      pregunta: "¿En qué redes publica esta cuenta?"
+      cada_elemento:
+        red:          { tipo: opcion, opciones: [tiktok, facebook, instagram, youtube], obligatorio: true }
+        hashtags_max: { tipo: numero, defecto: null, pregunta: "¿Cuántos hashtags como máximo en {red}? (vacío = sin límite; TikTok suele ser 5)" }
+    prohibido:     { tipo: lista, defecto: [], pregunta: "¿Hay palabras, marcas o enlaces que nunca deben aparecer en los textos?" }
+    notas_copies:  { tipo: texto, defecto: "", pregunta: "¿Alguna regla para los textos? (humor, formato, emojis, idioma)" }
+
+video:
+  duracion_min:   { tipo: numero, defecto: 61, obligatorio: true, pregunta: "¿Duración mínima del video en segundos? (61 cumple el mínimo de monetización de TikTok)" }
+  duracion_max:   { tipo: numero, defecto: 90, obligatorio: true, pregunta: "¿Duración máxima en segundos?" }
+
+entrada:
+  origen:         { tipo: opcion, opciones: [usb, carpeta, link], defecto: carpeta, obligatorio: true, pregunta: "¿De dónde me pasas normalmente los clips: USB, una carpeta o un link?" }
+  limpiar_origen: { tipo: si_no, defecto: false, obligatorio: true, pregunta: "Después de copiar y verificar los clips, ¿los borro del origen?" }
+
+categorias:                   # un bloque por tipo de video; la clave es el nombre de la carpeta en episodios/
+  tipo: mapa
+  obligatorio: true
+  pregunta: "¿Qué tipo de videos vas a hacer? (un juego, reparaciones, tutoriales, vlogs…) Empecemos por uno."
+  cada_elemento:
+    tipo:          { tipo: opcion, opciones: [juego, tutorial, otro], obligatorio: true, pregunta: "¿Esto es un juego, un tutorial o algo distinto?" }
+    cuenta:        { tipo: texto, obligatorio: true, pregunta: "¿En qué cuenta se publica? (id de la lista de cuentas)" }
+    nombre_episodio: { tipo: texto, defecto: "epNN_<tema>", obligatorio: true, pregunta: "¿Cómo nombro cada episodio? (p. ej. epNN_<tema>)" }
+    estructura:    { tipo: lista, defecto: [gancho, desarrollo, cierre], obligatorio: true, pregunta: "¿Qué partes tiene el video, en orden? (o 'libre')" }
+    encuadre:      { tipo: opcion, opciones: [pantalla_completa, franja, vertical_nativo], defecto: pantalla_completa, obligatorio: true, pregunta: "¿Cómo se ve: horizontal a pantalla completa con recorte, horizontal en franja, o ya viene grabado en vertical?" }
+    look:          { tipo: texto, defecto: ninguno, pregunta: "¿Algún look de color? (ver LOOKS en scripts/armar.py; 'ninguno' si no)" }
+    narracion:     { tipo: opcion, opciones: [ninguna, intro_cierre, completa], defecto: ninguna, obligatorio: true, pregunta: "¿Voz en off (texto a voz)? ninguna, solo intro y cierre, o en todo el video" }
+    textos_pantalla: { tipo: opcion, opciones: [ninguno, titulos, por_paso], defecto: titulos, obligatorio: true, pregunta: "¿Textos en pantalla? ninguno, solo títulos, o uno por paso" }
+    revision:      { tipo: lista, defecto: [], pregunta: "¿Qué tengo que revisar siempre en este tipo de video, además de lo básico?" }
+    # Solo si tipo = juego:
+    plataforma:    { tipo: opcion, opciones: [PS5, Xbox, PC, Switch, movil], si: "tipo == juego", pregunta: "¿En qué plataforma juegas?" }
+    gamertag:      { tipo: texto, si: "tipo == juego", pregunta: "¿Cuál es tu gamertag? (para reconocer tus kills en el killfeed)" }

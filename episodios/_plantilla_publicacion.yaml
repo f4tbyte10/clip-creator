@@ -1,0 +1,35 @@
+# Textos de publicación. El agente lo copia como publicacion.yaml en la carpeta del episodio
+# y lo llena en la fase 5 según la `cuenta` de la categoría en perfil.yaml:
+#   redes y hashtags_max · prohibido (nunca en los textos) · notas_copies (humor, idioma, formato)
+# El dueño copia y pega en cada app y publica a mano. Ejemplos llenos: ejemplos/episodios/
+
+categoria: <categoria>
+episodio: 1
+video: <nombre_episodio>.mp4   # archivo final dentro de la carpeta del episodio
+duracion: "m:ss"
+portada_seg: 0.0               # segundo del video para la portada (el momento más llamativo)
+
+# Título en pantalla (se agrega en la app). El agente propone 3 opciones y marca la recomendada.
+#   1) ...
+#   2) ...
+#   3) ...
+titulo_en_pantalla: ""
+
+# Una sección por red de la cuenta. La palabra clave (juego, aparato, tema) va al principio de la descripción.
+tiktok:
+  descripcion: |
+    <línea 1: palabra clave + qué pasa>
+    <línea 2: detalle>
+    <línea 3: pregunta o llamado a comentar/seguir>
+  hashtags: ""                 # máx. hashtags_max de la red
+  musica: ""                   # sugerencia de sonido (se elige en la app)
+  lista: ""                    # lista de reproducción del perfil (opcional)
+
+facebook:
+  descripcion: |
+    (mismo texto)
+  hashtags: ""
+
+estado:                        # el agente lo marca en la fase 6
+  tiktok: { publicado: false, fecha: null, url: null }
+  facebook: { publicado: false, fecha: null, url: null }

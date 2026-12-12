@@ -1,0 +1,24 @@
+# Entorno
+.venv/
+__pycache__/
+.DS_Store
+
+# Datos de cada usuario (no van al repo)
+perfil.yaml
+progreso.yaml
+CLAUDE.local.md
+local/
+drive_revision
+.claude/settings.local.json
+
+# Material de trabajo de cada usuario
+entrada/
+analisis/
+episodios/*/
+redes/
+referencias/
+plantillas/gamertag/*
+!plantillas/gamertag/medalla_mw4.png
+fuentes/
+*.mp4
+*.mov

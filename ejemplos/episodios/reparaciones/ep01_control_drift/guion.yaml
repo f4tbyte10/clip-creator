@@ -1,0 +1,66 @@
+# Ejemplo: tutorial grabado con teléfono en vertical (categoría reparaciones).
+# estructura: gancho -> problema -> herramientas -> pasos -> prueba -> cierre · textos_pantalla: por_paso
+episodio: "Control con drift - cambio de joystick"
+enfoque: tutorial
+look: ninguno
+volumen_juego: 0.6           # audio original bajo (ruido de taller)
+
+bloques:
+  - tipo: gancho
+    clip: entrada/reparaciones_20260103_a.mp4
+    desde: "00:02"
+    hasta: "00:05"
+    encuadre: vertical_nativo
+    texto: "MI CONTROL SE MOVÍA SOLO"
+
+  - tipo: problema
+    clip: entrada/reparaciones_20260103_a.mp4
+    desde: "00:10"
+    hasta: "00:16"
+    encuadre: vertical_nativo
+    texto: "DRIFT EN EL STICK IZQUIERDO"
+
+  - tipo: herramientas
+    clip: entrada/reparaciones_20260103_a.mp4
+    desde: "00:30"
+    hasta: "00:34"
+    encuadre: vertical_nativo
+    texto: "DESARMADOR + JOYSTICK NUEVO"
+
+  - tipo: pasos
+    clip: entrada/reparaciones_20260103_a.mp4
+    desde: "01:00"
+    hasta: "01:20"
+    encuadre: vertical_nativo
+    velocidad: 2             # las partes lentas se aceleran
+    texto: "1. ABRIR LA CARCASA"
+
+  - tipo: pasos
+    clip: entrada/reparaciones_20260103_b.mp4
+    desde: "00:00"
+    hasta: "00:30"
+    encuadre: zoom           # pieza pequeña: acercamiento
+    zoom: {x: 0.5, y: 0.55, factor: 1.6}
+    velocidad: 2
+    texto: "2. CAMBIAR EL JOYSTICK"
+
+  - tipo: pasos
+    clip: entrada/reparaciones_20260103_b.mp4
+    desde: "00:45"
+    hasta: "01:05"
+    encuadre: vertical_nativo
+    velocidad: 2
+    texto: "3. CERRAR"
+
+  - tipo: prueba
+    clip: entrada/reparaciones_20260103_c.mp4
+    desde: "00:05"
+    hasta: "00:15"
+    encuadre: vertical_nativo
+    texto: "SIN DRIFT"
+
+  - tipo: cierre
+    duracion: 2.5
+    texto: "¿QUÉ ARREGLO SIGUE?"
+    texto_pos: centro
+    color: blanco

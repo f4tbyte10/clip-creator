@@ -1,0 +1,43 @@
+# Plantilla de guion. El agente la copia como episodios/<categoria>/<nombre_episodio>/guion.yaml
+# Ejemplos llenos: ejemplos/episodios/ (juego con estructura fija, juego libre, tutorial vertical).
+
+episodio: "<título interno del episodio>"
+enfoque: libre               # libre | desbloqueo | racha | mejores_kills | tutorial | ...
+banner: ""                   # texto fijo durante todo el video (opcional)
+# musica: musica/tema.mp3    # opcional; normalmente la música se pone en la app al publicar
+musica_desde: 0              # segundo de la canción donde empezar
+volumen_musica: 0.35
+volumen_juego: 1.0           # volumen del audio original del clip
+look: ninguno                # look de color del perfil (ver LOOKS en scripts/armar.py)
+# alto_marco: 1340           # solo con encuadre franja/marco: alto de la franja en px
+
+bloques:
+  # Un bloque por parte de la `estructura` de la categoría (perfil.yaml).
+  # tiempos: "mm:ss", "h:mm:ss", "mm:ss.s" o segundos; siempre entre comillas.
+  # encuadre:
+  #   pantalla_completa | centro | izquierda | derecha | 0.0-1.0  -> recorte vertical del video horizontal
+  #   franja (= marco)   -> el video en una franja central sobre el mismo video difuminado
+  #   vertical_nativo    -> el clip ya es vertical (teléfono); se ajusta a 9:16
+  #   zoom               -> acercamiento: zoom: {x: 0-1, y: 0-1, factor: 2}
+  #   fondo_blur         -> el cuadro completo sobre fondo desenfocado (menús)
+  # opcionales: velocidad (1.5 = más rápido), paneo [[t, x], ...], fundido_salida (s),
+  #             texto / texto_pos / color, textos: [{texto, pos, tam, color, desde, hasta}]
+
+  - tipo: gancho
+    clip: entrada/<categoria>_<AAAAMMDD>_a.mp4
+    desde: "00:00"
+    hasta: "00:03"
+    encuadre: pantalla_completa
+    texto: "<texto del gancho>"
+
+  - tipo: desarrollo
+    clip: entrada/<categoria>_<AAAAMMDD>_a.mp4
+    desde: "00:10"
+    hasta: "00:50"
+    encuadre: pantalla_completa
+
+  - tipo: cierre             # tarjeta sin clip
+    duracion: 2
+    texto: "<siguiente episodio o llamado a seguir>"
+    texto_pos: centro
+    color: blanco

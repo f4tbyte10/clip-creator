@@ -1,0 +1,26 @@
+categoria: mw4
+episodio: 1
+video: ep01_arma_oro.mp4
+duracion: "1:18"
+portada_seg: 3.8           # aviso de desafío completado con el cuadro dorado (gancho)
+
+# Formato de la serie: bilingüe ES | EN, "arma · CAMO" al inicio, línea "Siguiente / Next".
+tiktok:
+  descripcion: |
+    Arma demo · ORO desbloqueado 🔥 Primer camo de maestría | First mastery camo unlocked
+
+    15 bajas en una partida ✅ | 15 kills in a single match ✅
+    Racha de 5 🩸 | 5 kill streak 🩸
+    Siguiente / Next: Platino ⚪ Sígueme para verlo | Follow for the next one
+  hashtags: "#mw4 #callofduty #armademo #camos #gaming"
+  musica: ""
+  lista: "MW4"
+
+facebook:
+  descripcion: |
+    (mismo texto)
+  hashtags: "#mw4 #modernwarfare4 #callofduty #cod #armademo #camos #camogrind #codcamo #camuflajes #ps5 #gaming #fyp"
+
+estado:
+  tiktok: { publicado: true, fecha: 2026-01-01, url: null }
+  facebook: { publicado: true, fecha: 2026-01-01, url: null }

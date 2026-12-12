@@ -1,0 +1,29 @@
+categoria: reparaciones
+episodio: 1
+video: ep01_control_drift.mp4
+duracion: "1:10"
+portada_seg: 1.0           # el stick moviéndose solo (gancho)
+
+#   1) "Mi control se movía solo… y lo arreglé en 10 minutos 🎮🔧"  <- elegida
+#   2) "Drift en el control: así lo arreglé yo mismo"
+#   3) "No compres otro control: cambia el joystick 🔧"
+titulo_en_pantalla: "Mi control se movía solo… y lo arreglé en 10 minutos 🎮🔧"
+
+tiktok:
+  descripcion: |
+    Drift en el control: cambio de joystick paso a paso 🔧
+
+    Herramientas: desarmador y un joystick de repuesto.
+    ¿Les ha pasado? 👇
+  hashtags: "#drift #control #reparacion #ps5 #tutorial"
+  musica: ""
+  lista: "Reparaciones"
+
+facebook:
+  descripcion: |
+    (mismo texto)
+  hashtags: "#drift #control #reparacion #joystick #ps5 #dualsense #tutorial #hazlotumismo #gaming"
+
+estado:
+  tiktok: { publicado: false, fecha: null, url: null }
+  facebook: { publicado: false, fecha: null, url: null }

@@ -1,0 +1,31 @@
+categoria: gta6
+episodio: 1
+video: ep01_robo_loro.mp4
+duracion: "1:49"
+portada_seg: 30.0          # tiroteo en el patio desde el techo (acción, legible)
+
+# Título en pantalla (se agrega en la app). Formato: pregunta + remate.
+#   1) "¿Quién necesita un informante en GTA 6? El loro me dijo dónde estaba la plata 🦜💰"  <- elegida
+#   2) "GTA 6: el loro sapo que me llevó directo al dinero 🦜"
+#   3) "Le pregunté al loro dónde estaba la plata… y me respondió 🦜💰"
+titulo_en_pantalla: "¿Quién necesita un informante en GTA 6? El loro me dijo dónde estaba la plata 🦜💰"
+
+# Bilingüe ES | EN; palabra clave (GTA 6) al principio; pregunta final para comentar.
+tiktok:
+  descripcion: |
+    GTA 6: el loro me sapeó dónde estaba la plata 🦜💰 | GTA 6: the parrot snitched where the cash was 🦜💰
+
+    Plata en el generador y en la caja fuerte 💵 | Cash in the generator and in the safe 💵
+    ¿Ustedes le habrían creído al loro? 👇 | Would you have trusted the parrot? 👇
+  hashtags: "#gta6 #gtavi #loro #robo #gaming"
+  musica: ""
+  lista: "GTA VI"
+
+facebook:
+  descripcion: |
+    (mismo texto)
+  hashtags: "#gta6 #gtavi #grandtheftauto #rockstargames #loro #parrot #robo #heist #vicecity #ps5 #gaming #fyp"
+
+estado:
+  tiktok: { publicado: true, fecha: 2026-01-02, url: null }
+  facebook: { publicado: true, fecha: 2026-01-02, url: null }

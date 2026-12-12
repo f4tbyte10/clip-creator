@@ -1,0 +1,51 @@
+# Ejemplo: juego con estructura fija (categoría mw4 en ejemplos/perfil.yaml).
+episodio: "Arma demo - Oro"
+enfoque: desbloqueo
+banner: "ARMA DEMO > ORO"
+volumen_juego: 1.0
+look: rylo
+golpe_curva: suave           # zoom de golpe en cada kill: entra rápido y se suelta lento
+golpe_fuerza: 0.25
+
+bloques:
+  # 1. desbloqueo: el aviso del camo en los primeros 2 s (gancho)
+  - tipo: desbloqueo
+    clip: entrada/mw4_20260101_a.mp4
+    desde: "04:10"
+    hasta: "04:16"
+    encuadre: zoom
+    zoom: {x: 0.5, y: 0.25, factor: 2.2}
+    texto: "CAMO DESBLOQUEADO"
+    color: oro
+
+  # 2. equipar: el menú completo sobre fondo desenfocado
+  - tipo: equipar
+    clip: entrada/mw4_20260101_b.mp4
+    desde: "00:03"
+    hasta: "00:08"
+    encuadre: fondo_blur
+    velocidad: 1.5
+
+  # 3. inspección: lucir el arma
+  - tipo: inspeccion
+    clip: entrada/mw4_20260101_b.mp4
+    desde: "00:20"
+    hasta: "00:26"
+    encuadre: derecha
+
+  # 4. gameplay: cada kill termina en la confirmación del killfeed
+  - tipo: gameplay
+    clip: entrada/mw4_20260101_b.mp4
+    desde: "02:40"
+    hasta: "03:05"
+    encuadre: pantalla_completa
+    textos:
+      - {texto: "x3", pos: centro, tam: 160, color: amarillo, desde: 4, hasta: 6}
+      - {texto: "x5", pos: centro, tam: 180, color: rojo, desde: 12, hasta: 14}
+
+  # 5. cierre: tarjeta con el siguiente objetivo
+  - tipo: cierre
+    duracion: 2.7
+    texto: "SIGUIENTE: PLATINO"
+    texto_pos: centro
+    color: azul
